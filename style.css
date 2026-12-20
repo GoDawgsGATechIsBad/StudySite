@@ -1,0 +1,292 @@
+/* ---------------- ROOT ---------------- */
+:root {
+  --red: #AA4A44;
+  --gold: #FFD700;
+
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --text: #1a1a1a;
+
+  --shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* ---------------- GLOBAL ---------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ---------------- APP LAYOUT ---------------- */
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+/* ---------------- SIDEBAR ---------------- */
+.sidebar {
+  width: 240px;
+  background: var(--red);
+  color: white;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar h1 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.sidebar button {
+  background: rgba(255,255,255,0.12);
+  border: none;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sidebar button:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+/* ---------------- MAIN ---------------- */
+.main {
+  flex: 1;
+  position: relative;
+}
+
+/* ---------------- PAGE SYSTEM ---------------- */
+.page {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+/* FIXED CENTERING */
+.page.active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* ---------------- FLASHCARDS SCREEN ---------------- */
+#flashcards.page.active {
+  justify-content: center;
+  align-items: center;
+}
+
+/* FLASHCARD */
+.card {
+  width: 700px;
+  max-width: 90vw;
+
+  height: 420px;
+
+  background: var(--card);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  padding: 40px;
+
+  border: 3px solid var(--gold);
+
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* TEXT INSIDE CARD */
+#text {
+  font-size: 30px;
+}
+
+/* CONTROLS */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.controls button {
+  background: white;
+  border: 1px solid #e6e6e6;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.controls button:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+
+/* ---------------- QUIZ SCREEN ---------------- */
+#quiz.page.active {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* QUIZ BOX */
+#quizBox {
+  width: 100%;
+  max-width: 520px;
+
+  background: white;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+
+  padding: 22px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* QUIZ BUTTONS */
+#quiz button {
+  width: 100%;
+  max-width: 520px;
+
+  margin: 10px 0;
+
+  padding: 14px 16px;
+
+  border-radius: 12px;
+
+  border: 2px solid var(--gold);
+  background: linear-gradient(180deg, #ffffff, #f9f9f9);
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+
+  transition: all 0.2s ease;
+}
+
+#quiz button:hover {
+  transform: translateY(-2px) scale(1.02);
+  border-color: var(--gold);
+}
+
+/* ---------------- IMPORT BOX ---------------- */
+.import {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+
+  box-shadow: var(--shadow);
+
+  width: 300px;
+}
+
+.hidden {
+  display: none;
+}
+
+textarea {
+  width: 100%;
+  height: 120px;
+  margin-top: 10px;
+}
+
+/* ---------------- PROGRESS BAR ---------------- */
+.progress-wrapper {
+  width: 700px;
+  max-width: 90vw;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin-bottom: 18px;
+}
+
+.progress-text {
+  font-size: 14px;
+  font-weight: 600;
+  text-align: right;
+  color: #1a1a1a;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #e6e6e6;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+/* ---------------- MOBILE ---------------- */
+@media (max-width: 700px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  .card {
+    width: 92%;
+    height: 300px;
+    font-size: 22px;
+    padding: 24px;
+  }
+
+  #quizBox {
+    width: 90%;
+  }
+
+  .progress-wrapper {
+    width: 92%;
+  }
+}

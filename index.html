@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudySite</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h1>📚 StudySite</h1>
+
+    <button onclick="showPage('flashcards')">Flashcards</button>
+    <button onclick="showPage('quiz')">Quiz</button>
+
+    <hr>
+
+    <button onclick="addCardPrompt()">+ Add Card</button>
+    <button onclick="openImport()">📋 Import</button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- =========================
+         FLASHCARDS PAGE
+    ========================== -->
+    <section id="flashcards" class="page active">
+
+      <!-- PROGRESS -->
+      <div class="progress-wrapper">
+        <div class="progress-text" id="progressText">1 / 1</div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <!-- CARD -->
+      <div class="card" id="card">
+        <div id="text"></div>
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="controls">
+        <button onclick="prev()">⬅</button>
+        <button onclick="next()">➡</button>
+        <button onclick="deleteCard()">🗑</button>
+      </div>
+
+    </section>
+
+    <!-- =========================
+         QUIZ PAGE
+    ========================== -->
+    <section id="quiz" class="page">
+
+      <h2>Quiz Mode</h2>
+
+      <div id="quizBox">Click Start</div>
+
+      <p id="score"></p>
+
+      <button onclick="startQuiz()">Start</button>
+      <button onclick="nextQuestion()">Next</button>
+      <button onclick="restartQuiz()">Restart</button>
+
+    </section>
+
+  </main>
+</div>
+
+<!-- =========================
+     IMPORT MODAL
+========================= -->
+<div id="importBox" class="import hidden">
+
+  <h3>Import Flashcards</h3>
+  <p>Format: Question | Answer</p>
+
+  <textarea id="importText"></textarea>
+
+  <button onclick="importCards()">Import</button>
+  <button onclick="closeImport()">Close</button>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
